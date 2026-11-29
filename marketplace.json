@@ -1,7 +1,7 @@
 {
   "name": "dcc-mcp-official",
   "schemaVersion": "1",
-  "version": "1.18.0",
+  "version": "1.19.0",
   "interface": {
     "displayName": "DCC-MCP Official Marketplace",
     "description": "Curated DCC-MCP plugins, multi-skill bundles, asset providers, and Skills."
@@ -2873,6 +2873,59 @@
       ],
       "undo": "none",
       "docs": "https://github.com/the-media-vampire/veyrul-integrations/tree/6db4564cdaf31690fe94656c4b5eecabb2caff0e/integrations/dcc-mcp/skills/veyrul-media-knowledge"
+    },
+    {
+      "name": "reference-to-dcc",
+      "description": "Recreate editable motion, effects and shapes from reference media with timestamped frames, registered landmarks, subject-relative density and silhouettes.",
+      "version": "0.1.0",
+      "dcc": [
+        "any"
+      ],
+      "tags": [
+        "reference",
+        "animation",
+        "particles",
+        "modeling",
+        "measurement",
+        "domain"
+      ],
+      "category": "Skills",
+      "maintainer": "dcc-mcp",
+      "minCoreVersion": "0.20.55",
+      "requires": {
+        "bins": [
+          "ffmpeg",
+          "ffprobe"
+        ]
+      },
+      "source": {
+        "type": "git",
+        "url": "https://github.com/dcc-mcp/dcc-mcp-unreal",
+        "ref": "83d0369e2a5dfbd4329b4ba16314b5e6228f72b0",
+        "skillRoots": [
+          "skills/reference-to-dcc"
+        ]
+      },
+      "policy": {
+        "installation": "available"
+      },
+      "license": "Apache-2.0",
+      "examplePrompts": [
+        "Match the timing and peripheral density of the effect in my reference clip.",
+        "Compare the evaluated rig with held-out landmarks after importing the animation.",
+        "Reconstruct an editable profile mesh from a measured side silhouette."
+      ],
+      "recovery": [
+        {
+          "on": "Reference and render use different projections or action times",
+          "next": "Register the views and sample both tracks again at the same observation times."
+        },
+        {
+          "on": "A generated bundle needs to be reverted",
+          "next": "Remove the newly generated output directory after confirming its contents. The input media stays in its original location."
+        }
+      ],
+      "undo": "manual"
     }
   ]
 }
