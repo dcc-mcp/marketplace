@@ -2906,7 +2906,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-mcp-unreal",
-        "ref": "413eea497bb42400c3eda6fbc79167ff5ca595a5",
+        "ref": "241b00a1f310a33f5de7227972a52ee3d77605e3",
         "skillRoots": [
           "skills/reference-to-dcc"
         ]
