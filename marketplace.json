@@ -2891,17 +2891,22 @@
       ],
       "category": "Skills",
       "maintainer": "dcc-mcp",
-      "minCoreVersion": "0.20.55",
+      "minCoreVersion": "0.20.13",
       "requires": {
         "bins": [
           "ffmpeg",
           "ffprobe"
+        ],
+        "python": [
+          "numpy",
+          "Pillow",
+          "opencv-python-headless"
         ]
       },
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-mcp-unreal",
-        "ref": "83d0369e2a5dfbd4329b4ba16314b5e6228f72b0",
+        "ref": "413eea497bb42400c3eda6fbc79167ff5ca595a5",
         "skillRoots": [
           "skills/reference-to-dcc"
         ]
