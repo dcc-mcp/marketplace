@@ -42,6 +42,19 @@ def valid_skill(ref: str = "a" * 40) -> dict:
 
 
 class MarketplaceValidatorTests(unittest.TestCase):
+    def test_recovery_validates_current_cli_and_compatibility_alias(self) -> None:
+        for binary in ("dccmcp", "dccmcp.exe", "dcc-mcp-cli", "dcc-mcp-cli.exe"):
+            with self.subTest(binary=binary):
+                valid = f"run {binary} marketplace inspect maya-rig-tools"
+                invalid = f"{binary} marketplace inspct maya-rig-tools"
+                self.assertIsNone(validate_marketplace._actionable_next_reason(valid, set()))
+                reason = validate_marketplace._actionable_next_reason(invalid, set())
+                self.assertIsNotNone(reason)
+                self.assertIn("unknown", reason)
+        self.assertIsNotNone(
+            validate_marketplace._actionable_next_reason("dccmcpx doctor", set())
+        )
+
     def test_modeling_spec_is_installable_for_supported_hosts(self) -> None:
         catalog = json.loads((ROOT / "marketplace.json").read_text(encoding="utf-8"))
 

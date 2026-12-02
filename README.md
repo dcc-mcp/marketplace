@@ -9,7 +9,9 @@
 Official plugin, bundle, and skill registry for the
 [DCC-MCP](https://dcc-mcp.github.io/) ecosystem.
 
-Publish, discover, install, and upgrade DCC-MCP packages through **`dcc-mcp-cli`**. Metadata lives in this repo; implementations live in their own Git repositories.
+Discover, install, and upgrade DCC-MCP packages through **`dccmcp`**. The
+`dcc-mcp-cli` executable remains a compatibility alias. Metadata lives in this
+repo; implementations live in their own Git repositories.
 
 The [public Marketplace](https://dcc-mcp.github.io/marketplace) reads this
 catalog and lets people search by workflow, package, category, or DCC. The
@@ -23,49 +25,50 @@ agent prompts; the website never installs software or changes a local machine.
 
 ## Install layout
 
-Installed skills land at:
+Installed skills land in a host-specific or shared discovery root:
 
 ```text
-~/.dcc-mcp/marketplace/<dcc>/<name>/
+~/.dcc-mcp/marketplace/<dcc-or-any>/<name>/
 ```
 
 Multi-skill packages install each Skill into that discovery root and keep one
-package manifest under `~/.dcc-mcp/marketplace/<dcc>/.packages/<name>/` so the
+package manifest under `~/.dcc-mcp/marketplace/<dcc-or-any>/.packages/<name>/` so the
 whole bundle updates and uninstalls as one unit.
 
 Example:
 
 ```text
-~/.dcc-mcp/marketplace/maya/dcc-asset-hunyuan-download/
-~/.dcc-mcp/marketplace/blender/dcc-asset-polyhaven/
+~/.dcc-mcp/marketplace/any/dcc-asset-polyhaven/
 ```
 
-After install, `dcc-mcp-cli` registers the path with the running adapter and triggers a skill reload.
+Multi-host and host-neutral entries install once under `any`. To ask matching
+running adapters to re-scan their skill paths, add `--reload` to the install
+command; installation alone does not trigger a reload.
 Base skills bundled with a DCC adapter are already available; the marketplace is for optional
 extensions, asset providers, and studio tools. See the [migration guide](docs/bundled-skill-migration.md)
 if an older marketplace copy of a bundled skill is installed.
 
 ## CLI
 
-**`dcc-mcp-cli`** is the primary marketplace interface. The Gateway Admin panel
+**`dccmcp`** is the primary marketplace interface. The Gateway Admin panel
 uses the same marketplace service, so both surfaces share catalog and install
 behavior.
 
 ```bash
 # Register marketplace sources (official + custom)
-dcc-mcp-cli marketplace add dcc-mcp/marketplace
-dcc-mcp-cli marketplace add https://github.com/my-studio/private-marketplace.git --ref main
-dcc-mcp-cli marketplace list
+dccmcp marketplace add dcc-mcp/marketplace
+dccmcp marketplace add my-studio/dcc-marketplace
+dccmcp marketplace list
 
 # Discover
-dcc-mcp-cli marketplace search --query hunyuan --dcc maya
-dcc-mcp-cli marketplace inspect dcc-asset-hunyuan-download
+dccmcp marketplace search --query polyhaven --dcc maya
+dccmcp marketplace inspect dcc-asset-polyhaven
 
 # Install / upgrade / remove
-dcc-mcp-cli marketplace install dcc-asset-hunyuan-download --dcc maya
-dcc-mcp-cli marketplace update --all
-dcc-mcp-cli marketplace list-installed
-dcc-mcp-cli marketplace uninstall dcc-asset-hunyuan-download --dcc maya
+dccmcp marketplace install dcc-asset-polyhaven --dcc maya --reload
+dccmcp marketplace update --all
+dccmcp marketplace list-installed
+dccmcp marketplace uninstall dcc-asset-polyhaven --dcc maya
 ```
 
 Default official source URL:

@@ -12,7 +12,7 @@ They are metadata only — the marketplace never executes them.
   "recovery": [
     {
       "on": "no renderable camera exists in the scene",
-      "next": "dcc-mcp-cli marketplace inspect dcc-lookdev-turntable"
+      "next": "dccmcp marketplace inspect dcc-lookdev-turntable"
     }
   ],
   "undo": "single-step"
@@ -37,7 +37,8 @@ Ordered `{ "on", "next" }` rules describing what to do when the skill fails.
 
 - `on` names the observable failure, for example `no renderable camera`.
 - `next` is something the agent can actually do: another catalog entry name, a
-  `dcc-mcp-cli` command, or a described user action. Bare `retry` is rejected —
+  `dccmcp` command (or its `dcc-mcp-cli` compatibility alias), or a described
+  user action. Bare `retry` is rejected —
   it tells the agent to spin without changing anything.
 - Required on entries whose `category` is `Skills`, `Studio`, or
   `Infrastructure` — the ones that mutate a scene or an external system.

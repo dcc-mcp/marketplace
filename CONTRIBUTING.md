@@ -11,7 +11,7 @@
 7. Open a PR with:
    - Entry diff
    - Link to the skill repo
-   - One-line test note (`dcc-mcp-cli marketplace install …` expected path)
+   - One-line test note (`dccmcp marketplace install …` expected path)
 
 ## Entry checklist
 
@@ -32,10 +32,10 @@
 
 ## Custom marketplace sources
 
-Studios can fork this repo or publish a private `marketplace.json` and register it:
+Studios can publish a catalog and register its GitHub source:
 
 ```bash
-dcc-mcp-cli marketplace add https://github.com/my-studio/dcc-marketplace.git --ref main
+dccmcp marketplace add my-studio/dcc-marketplace
 ```
 
 Start from [`examples/custom-studio-marketplace.json`](examples/custom-studio-marketplace.json).

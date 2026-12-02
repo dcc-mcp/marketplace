@@ -7,10 +7,10 @@ If an older marketplace install exists, remove only that duplicate copy, then
 reload the affected DCC:
 
 ```bash
-dcc-mcp-cli marketplace uninstall dcc-mcp-maya-skills --dcc maya
-dcc-mcp-cli marketplace uninstall dcc-mcp-blender-skills --dcc blender
-dcc-mcp-cli marketplace uninstall dcc-mcp-houdini-skills --dcc houdini
-dcc-mcp-cli reload-skills --dcc-type <dcc>
+dccmcp marketplace uninstall dcc-mcp-maya-skills --dcc maya
+dccmcp marketplace uninstall dcc-mcp-blender-skills --dcc blender
+dccmcp marketplace uninstall dcc-mcp-houdini-skills --dcc houdini
+dccmcp reload-skills --dcc-type <dcc>
 ```
 
 Uninstalling these old marketplace packages does not remove adapter-bundled

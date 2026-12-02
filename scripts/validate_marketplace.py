@@ -701,7 +701,7 @@ _ROLLBACK_KEYWORDS = (
 )
 
 
-# Subcommands `dcc-mcp-cli` accepts, and the ones under its `marketplace`
+# Subcommands `dccmcp` and its compatibility alias accept, including the `marketplace`
 # group. A recovery rule naming the CLI must name a command that exists;
 # otherwise a typo still reads as actionable.
 #
@@ -766,11 +766,11 @@ _CLI_MARKETPLACE_SUBCOMMANDS = frozenset(
 # on the command itself rather than on its framing.
 _CLI_LEADING_VERBS = ("run", "execute", "invoke")
 
-_CLI_INVOCATION_PATTERN = re.compile(r"^dcc-mcp-cli(?:\.exe)?(?![A-Za-z0-9_-])")
+_CLI_INVOCATION_PATTERN = re.compile(r"^(?:dccmcp|dcc-mcp-cli)(?:\.exe)?(?![A-Za-z0-9_-])")
 
-# Matches the CLI name in any position, including misspellings such as
-# "dcc-mcp-clix", so a value that claims a command is never judged as prose.
-_CLI_NAME_ANYWHERE = re.compile(r"dcc-mcp-cli[A-Za-z0-9_.-]*", re.IGNORECASE)
+# Matches either CLI name in any position, including misspellings such as
+# "dcc-mcp-clix" or "dccmcpx", so a command claim is never judged as prose.
+_CLI_NAME_ANYWHERE = re.compile(r"(?:dccmcp|dcc-mcp-cli)[A-Za-z0-9_.-]*", re.IGNORECASE)
 
 
 def _is_identifier_list(value: str) -> bool:
@@ -778,7 +778,7 @@ def _is_identifier_list(value: str) -> bool:
 
 
 def _cli_command_is_known(value: str) -> bool:
-    """Return True when `value` names a real dcc-mcp-cli invocation.
+    """Return True when `value` names a real DCC-MCP CLI invocation.
 
     A rule can phrase the command as "run dcc-mcp-cli marketplace inspect X",
     so the leading verb and any trailing prose are stripped and only the
@@ -859,7 +859,7 @@ def _actionable_next_reason(value: str, skill_names: set[str]) -> str | None:
         return _unknown_cli_command_reason(stripped)
     if _CLI_NAME_ANYWHERE.search(candidate):
         return (
-            "names dcc-mcp-cli but is not a runnable command, so it cannot "
+            "names a DCC-MCP CLI but is not a runnable command, so it cannot "
             "fall back to a described action"
         )
     if " " in candidate:
@@ -872,8 +872,9 @@ def _unknown_cli_command_reason(value: str) -> str:
     words = value.split()
     if words and words[0] in _CLI_LEADING_VERBS:
         words = words[1:]
+    binary = words[0] if words else "dccmcp"
     if len(words) < 2:
-        return "names dcc-mcp-cli without a subcommand"
+        return f"names {binary} without a subcommand"
     head = words[1]
     if head.startswith("-"):
         return f"passes the option {head!r} where a subcommand is expected"
@@ -883,10 +884,10 @@ def _unknown_cli_command_reason(value: str) -> str:
         if len(words) < 3:
             return "names the 'marketplace' group without a subcommand"
         command = words[2]
-        group_name = "dcc-mcp-cli marketplace"
+        group_name = f"{binary} marketplace"
     else:
         command = head
-        group_name = "dcc-mcp-cli"
+        group_name = binary
     if command.startswith("-"):
         return f"passes the option {command!r} where a subcommand is expected"
     if group is not None:

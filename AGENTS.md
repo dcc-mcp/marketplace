@@ -38,7 +38,7 @@ python scripts/validate_marketplace.py catalog-parse
 
 | Path | Role |
 |---|---|
-| `marketplace.json` | The catalog — the primary index read by `dcc-mcp-cli` and the public site |
+| `marketplace.json` | The catalog — the primary index read by `dccmcp` and the public site |
 | `marketplace.sigstore.json` | Sigstore attestation bundle for the catalog |
 | `schemas/marketplace-v1.schema.json` | JSON Schema (draft 2020-12) every entry must satisfy |
 | `scripts/validate_marketplace.py` | Validator CLI — the 10 modes above plus `all` |
