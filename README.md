@@ -54,6 +54,10 @@ if an older marketplace copy of a bundled skill is installed.
 uses the same marketplace service, so both surfaces share catalog and install
 behavior.
 
+Install the standalone CLI using the [CLI repository guide](https://github.com/dcc-mcp/dcc-mcp-cli)
+before running these examples. Older installations may provide only the
+`dcc-mcp-cli` compatibility command.
+
 ```bash
 # Register marketplace sources (official + custom)
 dccmcp marketplace add dcc-mcp/marketplace

@@ -4,7 +4,9 @@ Base skills shipped with an adapter are already discovered when that adapter
 starts. They are not marketplace packages.
 
 If an older marketplace install exists, remove only that duplicate copy, then
-reload the affected DCC:
+reload the affected DCC. Install the standalone CLI using the
+[CLI repository guide](https://github.com/dcc-mcp/dcc-mcp-cli) first;
+older installations may provide only the compatible `dcc-mcp-cli` command.
 
 ```bash
 dccmcp marketplace uninstall dcc-mcp-maya-skills --dcc maya
