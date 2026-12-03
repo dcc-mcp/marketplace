@@ -7,8 +7,9 @@ The official catalog is a curated installation contract, not a list of mutable r
 Every official entry must provide a valid skill package, a supported DCC target, a minimum
 Core version, an immutable Git commit pin, explicit skill roots, a maintainer, category, and
 install policy. CI checks schema conformance, unique names, source reachability, that the
-pinned commit is still advertised by the source repository, and that every `source.skillRoots`
-directory contains a `SKILL.md` at that revision.
+pinned commit resolves in the source repository, and that every `source.skillRoots` directory
+contains a `SKILL.md` at that revision. A commit may remain valid after it is no longer a branch
+or tag tip. Indeterminate checks produce warnings; see [source revision reachability](source-revisions-reachability.md).
 
 Multi-Skill packages must declare `package.skills` and a `package.format`.
 Use `skill-bundle` for the legacy `source.skillRoots` layout. Use
