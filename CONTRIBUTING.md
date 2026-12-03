@@ -5,7 +5,7 @@
 1. Fork this repository.
 2. Copy the entry from [`examples/custom-studio-marketplace.json`](examples/custom-studio-marketplace.json), then replace every `my-studio` value.
 3. Add the completed object under `skills[]` in `marketplace.json`; preserve `schemaVersion: "1"`.
-4. Pin a Git source to its complete 40-character commit SHA. The pin must still be advertised by a branch or tag in the source repository.
+4. Pin a Git source to its complete 40-character commit SHA. The pin must resolve in the source repository; it need not remain a branch or tag tip.
 5. Declare every installable skill directory in `source.skillRoots`.
 6. Run `python scripts/validate_marketplace.py all` locally.
 7. Open a PR with:
