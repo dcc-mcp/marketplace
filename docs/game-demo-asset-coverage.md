@@ -6,7 +6,7 @@ third-party content. Provider skills download files and return attribution-aware
 
 | Demo need | Marketplace coverage | Notes |
 | --- | --- | --- |
-| Props, environments, characters | Kenney, Quaternius, Poly Haven, Objaverse, Sketchfab | Prefer CC0 providers for the fastest demo path. |
+| Props, environments, characters | Kenney, Quaternius, Poly Haven, Objaverse, Sketchfab, Poly Pizza | Prefer CC0 providers for the fastest demo path. Poly Pizza is experimental and requires an API key. |
 | PBR materials and HDRIs | Poly Haven, ambientCG | Both offer CC0 content. |
 | Animated character packs | Quaternius, Kenney | Pack contents vary; inspect before download. |
 | HUD and inventory icons | Game Icons | CC BY 3.0; retain the returned author credit. |
@@ -39,8 +39,6 @@ adapter. Do not create an engine-specific asset-download Skill for this path.
 - [OpenGameArt](https://opengameart.org/content/faq): individual assets use different licenses;
   some impose attribution, share-alike, GPL, or DRM constraints. A future provider needs strict
   per-item filtering and cannot label the whole catalog simply as free.
-- [Poly Pizza](https://poly.pizza/docs/press): its published API description does not yet provide
-  the stable general integration contract required by the marketplace.
 - Mixamo: no supported public download API was found. Keep it as a user-driven workflow unless an
   official automation contract becomes available.
 

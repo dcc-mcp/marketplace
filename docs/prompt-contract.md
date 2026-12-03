@@ -1,8 +1,10 @@
 # Prompt contract
 
-Every marketplace entry carries three optional fields that tell an agent how to
-reach for the skill, what to do when it fails, and what the skill leaves behind.
-They are metadata only — the marketplace never executes them.
+The prompt metadata tells an agent how to reach for an entry, what to do when
+it fails, and what the entry leaves behind. `examplePrompts` is required for
+every entry; `recovery` and `undo` are required for Skills, Studio, and
+Infrastructure entries and recommended for Asset Providers. The marketplace
+never executes this metadata.
 
 ```json
 {
