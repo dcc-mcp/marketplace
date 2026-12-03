@@ -32,6 +32,11 @@ its provider contract is engine-neutral. It only searches, downloads, and
 returns a validated descriptor; engine import remains owned by the selected
 adapter. Do not create an engine-specific asset-download Skill for this path.
 
+The currently pinned Poly Pizza provider normalizes recognized CC-BY licenses
+to CC-BY-4.0. Verify each model's license at its source and correct any
+exported credits before use; the descriptor alone may not preserve the source
+license version. Check the catalog's source pin when evaluating an update.
+
 ## Sources intentionally not automated
 
 - [Freesound](https://freesound.org/docs/api/terms_of_use.html): free API access is limited to
