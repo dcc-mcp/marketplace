@@ -52,9 +52,10 @@ the two documents in step 1. Nothing in this Skill is mandatory to contribute.
 ## Worked example
 
 [`examples/first-contribution.md`](examples/first-contribution.md) walks through
-a complete catalog-entry draft: the title, the validator command, the pull
-request body, and the exact point where the contributor stops. A second example
-covers a documentation/fix change in a code repository.
+two drafts that were run from clean checkouts: a third-party catalog entry in
+this repository and a documentation-link fix in Core. Each records the title,
+the real preflight command and result, the pull request body, and the exact
+point where the contributor stops.
 
 ## Boundaries
 

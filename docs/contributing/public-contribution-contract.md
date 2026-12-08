@@ -13,9 +13,10 @@ changing permissions.
 
 ## Commit and pull request titles
 
-Use [Conventional Commits](https://www.conventionalcommits.org/). The same
-text is used for the commit and, after a squash merge, for the title that lands
-on the default branch.
+Use [Conventional Commits](https://www.conventionalcommits.org/) for both the
+commit and the pull request title. Keep the two consistent: depending on the
+repository's merge policy, either may be the text that lands on the default
+branch.
 
 ```text
 <type>(<optional scope>): <imperative summary>
@@ -99,10 +100,14 @@ tags, changelogs, and release artifacts are managed by each repository's
 maintainers through that repository's own automation; contributors and their
 agents do not bump versions, create tags, or trigger a release.
 
-A squash merge makes the pull request title the commit that actually lands on
-the default branch, so write it as the durable changelog entry it will become.
-Per-repository release triggers, signing, and acceptance gates are documented
-in each repository and are outside this contract.
+Write the title as the durable entry it may become: if the repository merges by
+squash and uses the pull request title, that title is what lands on the default
+branch. Merge behavior is repository-specific — some repositories take a single
+commit title instead of the pull request title — so confirm the merge policy in
+the repository before assuming which text survives. Either way, keep the commit
+title and the pull request title consistent so both read correctly as a
+changelog line. Per-repository release triggers, signing, and acceptance gates
+are documented in each repository and are outside this contract.
 
 ## Third-party catalog entries
 

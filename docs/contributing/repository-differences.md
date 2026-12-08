@@ -7,23 +7,43 @@ single copy changes and every link follows it.
 
 This page is the rollout index. A repository is "linked" once its agent
 instructions, `CONTRIBUTING.md`, and any contributor Skill point here rather
-than restating the shared rules.
+than restating the shared rules. The commands and release triggers below are
+the ones each repository actually documents today; verify them again before a
+rollout batch, since build and release configuration changes over time.
 
-| Repository | Owns | Preflight source | Release source | Status |
-|------------|------|------------------|----------------|--------|
-| dcc-mcp/marketplace | Catalog metadata, immutable pins, catalog version | `AGENTS.md` build and test section | `docs/publishing-policy.md`, catalog attestation workflow | Pilot — this change |
-| dcc-mcp/dcc-mcp-core | Rust/Python build, compatibility gates, release automation | Repository build instructions | Release Please configuration | Inventory only |
-| dcc-mcp/dcc-mcp-cli | CLI packaging and tests | Repository build instructions | Repository release workflow | Inventory only |
-| dcc-mcp/dcc-mcp-desktop | Application build and tests | Repository build instructions | Repository release workflow | Inventory only |
-| A representative adapter | Host-specific Python and release layout | Repository build instructions | Repository release workflow | Inventory only |
+## Actual preflight and release triggers
+
+| Repository | Documented local preflight | Version and release owner | Release trigger |
+|------------|---------------------------|---------------------------|-----------------|
+| `dcc-mcp/marketplace` | `python scripts/validate_marketplace.py all` (no justfile) | Maintainers; no version automation; Sigstore attestation after merge | Merge to `main` with a changed catalog; weekly source-refresh draft PR never auto-merges |
+| `dcc-mcp/dcc-mcp-core` | `vx just dev` → `vx just test` → `vx just preflight`; docs-only: `python scripts/docs_lint.py .` | Release Please owns versions, CHANGELOG, tags, PyPI and GitHub Release | No-input `workflow_dispatch` in a timed window (no schedule fallback) |
+| `dcc-mcp/dcc-mcp-cli` | No single preflight; `vx just test` is the full local suite | Maintainers; manual tags; WinGet and Homebrew updated after each release | `push` of a `v*` tag, or `workflow_dispatch` |
+| `dcc-mcp/dcc-mcp-desktop` | `vx just validate` (lighter: `vx just test` / `lint` / `check-versions`) | Maintainers; manual tags; Tauri-signed updater assets | `push` of a `v*` tag, or `workflow_dispatch` |
+| `dcc-mcp/dcc-mcp-3dsmax` (representative adapter) | `vx just setup` → `vx just check` → `vx just prek`; full: `vx just ci` | Release Please; rewrites version markers, `pyproject.toml`, and `__version__.py` | Daily timed window (06:19 UTC) plus dispatch |
+
+`dcc-mcp-3dsmax` is the representative adapter: it is a real, active repository
+with a Python release layout, so it exercises the adapter pattern without
+requiring a commercial host. Its release rules pre-1.0 differ from Core: a
+breaking change maps to a minor bump and `feat:` to a patch bump, and empty
+changelog batches skip release entirely.
+
+## Merge-title behavior
+
+One rule must not be overstated: there is no merge policy configuration in any
+of these checkouts. GitHub's choice between the
+pull request title and a single commit title on a squash is a repository
+setting, not a checked-in file. Write both titles consistently and confirm the
+merge behavior in the target repository rather than claiming that a squash
+always uses the pull request title.
 
 ## What each repository must keep local
 
 - **Preflight command.** The single documented check a contributor runs before
   opening a pull request. Never copy a command from one repository into another.
 - **Release trigger.** Who manages versions, tags, changelogs, and publishing,
-  and which workflow performs it. Marketplace has no release automation; Core
-  uses Release Please; other repositories document their own mechanism.
+  and which workflow performs it. Marketplace has no release automation, Core
+  and the representative adapter use Release Please with different schedules,
+  and CLI/Desktop are tag-driven.
 - **Compatibility gates.** Language versions and platform checks that apply to
   that repository only.
 - **Entry or code layout rules.** Where files go and which schema or test suite
@@ -42,11 +62,11 @@ than restating the shared rules.
 
 1. Keep this repository as the first working example, with one catalog entry
    sample and one documentation/fix sample.
-2. For each other repository, open a small pull request that replaces its
-   restated rules with a link to the contract and adds its own preflight and
-   release notes. Verify that repository's preflight locally.
-3. Use one representative adapter as the cross-repository check before
-   repeating the pattern elsewhere.
+2. For each other repository, open a small pull request that links to the
+   contract, keeps that repository's real preflight and release notes, and
+   removes any duplicated shared rules. Verify the affected check locally.
+3. Use `dcc-mcp-3dsmax` as the cross-repository check before repeating the
+   pattern across other adapters.
 4. Do not change any repository's release configuration, workflow permissions,
    or automation as part of the rollout. Those stay with their maintainers.
 
