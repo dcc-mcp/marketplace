@@ -1,5 +1,14 @@
 # Contributing to DCC-MCP Marketplace
 
+## Using an agent
+
+If you ask an agent to prepare your contribution, tell it to use the
+[dcc-mcp-contributor](docs/contributing/dcc-mcp-contributor/SKILL.md) Skill. It
+guides commit titles, the local preflight, and the pull request template. It is
+optional: you can complete every step below without it. Shared rules live in
+one place, the [public contribution contract](docs/contributing/public-contribution-contract.md);
+this file keeps only this repository's specific rules.
+
 ## Adding a skill entry
 
 1. Fork this repository.

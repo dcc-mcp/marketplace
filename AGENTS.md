@@ -46,6 +46,7 @@ python scripts/validate_marketplace.py catalog-parse
 | `tests/` | unittest suite for the validator scripts |
 | `docs/` | `prompt-contract.md`, `publishing-policy.md`, `asset-descriptor-contract.md`, `bundled-skill-migration.md`, `readme-showcase-guide.md`, `game-demo-asset-coverage.md` |
 | `examples/custom-studio-marketplace.json` | Template for a private/studio marketplace |
+| `docs/contributing/` | Single copy of public contribution rules, the `dcc-mcp-contributor` Skill, worked samples, and the rollout index |
 
 ## Catalog rules that CI enforces
 
