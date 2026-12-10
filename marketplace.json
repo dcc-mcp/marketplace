@@ -1,13 +1,108 @@
 {
   "name": "dcc-mcp-official",
   "schemaVersion": "1",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "interface": {
     "displayName": "DCC-MCP Official Marketplace",
     "description": "Curated DCC-MCP plugins, multi-skill bundles, asset providers, and Skills."
   },
   "installRoot": "~/.dcc-mcp/marketplace/{dcc}/{name}",
   "skills": [
+    {
+      "name": "giky-dcc-studio-review",
+      "description": "Review shot briefs, asset provenance, delivery variants and saved media quotes with one read-only production suite.",
+      "version": "0.1.0",
+      "dcc": [
+        "any"
+      ],
+      "tags": [
+        "media",
+        "production",
+        "review",
+        "budget",
+        "domain"
+      ],
+      "category": "Skills",
+      "maintainer": "shisan12323",
+      "minCoreVersion": "0.22.5",
+      "docs": "https://github.com/shisan12323/giky-dcc-studio-review/tree/6f11e228f47641b990c8927b6b8bba02c1f2d2d0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/shisan12323/giky-dcc-studio-review",
+        "ref": "6f11e228f47641b990c8927b6b8bba02c1f2d2d0",
+        "skillRoots": [
+          "skills/giky-dcc-approval-state-handoff",
+          "skills/giky-dcc-caption-cut-markers",
+          "skills/giky-dcc-character-silhouette-review",
+          "skills/giky-dcc-delivery-render-matrix",
+          "skills/giky-dcc-failed-render-triage",
+          "skills/giky-dcc-hero-crop-safety",
+          "skills/giky-dcc-layer-parallax-plan",
+          "skills/giky-dcc-loop-seam-review",
+          "skills/giky-dcc-material-lookdev-handoff",
+          "skills/giky-dcc-overlay-legibility-plan",
+          "skills/giky-dcc-packshot-variant-review",
+          "skills/giky-dcc-product-turntable-plan",
+          "skills/giky-dcc-reference-rights-inventory",
+          "skills/giky-dcc-revision-delta-notes",
+          "skills/giky-dcc-runtime-footage-provenance",
+          "skills/giky-dcc-saved-quote-budget-review",
+          "skills/giky-dcc-shot-brief-review",
+          "skills/giky-dcc-storyboard-beat-map",
+          "skills/giky-dcc-synthetic-media-label-review",
+          "skills/giky-dcc-visual-continuity-audit"
+        ]
+      },
+      "package": {
+        "format": "agent-plugin",
+        "skills": [
+          "giky-dcc-approval-state-handoff",
+          "giky-dcc-caption-cut-markers",
+          "giky-dcc-character-silhouette-review",
+          "giky-dcc-delivery-render-matrix",
+          "giky-dcc-failed-render-triage",
+          "giky-dcc-hero-crop-safety",
+          "giky-dcc-layer-parallax-plan",
+          "giky-dcc-loop-seam-review",
+          "giky-dcc-material-lookdev-handoff",
+          "giky-dcc-overlay-legibility-plan",
+          "giky-dcc-packshot-variant-review",
+          "giky-dcc-product-turntable-plan",
+          "giky-dcc-reference-rights-inventory",
+          "giky-dcc-revision-delta-notes",
+          "giky-dcc-runtime-footage-provenance",
+          "giky-dcc-saved-quote-budget-review",
+          "giky-dcc-shot-brief-review",
+          "giky-dcc-storyboard-beat-map",
+          "giky-dcc-synthetic-media-label-review",
+          "giky-dcc-visual-continuity-audit"
+        ]
+      },
+      "policy": {
+        "installation": "available"
+      },
+      "lifecycle": "experimental",
+      "examplePrompts": [
+        "Check this saved Giky API quote for two five-second clips and explain the input-image fee.",
+        "Turn my latest Blender preview and two approved aspect ratios into a crop and overlay review.",
+        "Review these shot references and draft a delivery matrix with clear asset provenance."
+      ],
+      "recovery": [
+        {
+          "on": "No valid price row or input conditions are available",
+          "next": "Ask the operator for the saved price row and all matching conditions before calculating."
+        },
+        {
+          "on": "The notes include an unclear source or a missing scene version",
+          "next": "Keep the relevant delivery row provisional and request the missing evidence."
+        },
+        {
+          "on": "The team decides not to use this review package",
+          "next": "There is no scene change to undo. Remove the optional package through the Marketplace."
+        }
+      ],
+      "undo": "none"
+    },
     {
       "name": "dcc-mcp-maya-mgear",
       "description": "mGear Shifter rigging integration for DCC-MCP \u2014 inspect, build, and manage mGear rigs",
