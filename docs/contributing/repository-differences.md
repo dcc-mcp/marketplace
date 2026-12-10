@@ -13,10 +13,16 @@ rollout batch, since build and release configuration changes over time.
 
 ## Actual preflight and release triggers
 
-| Repository | Documented local preflight | Version and release owner | Release trigger |
-|------------|---------------------------|---------------------------|-----------------|
-| `dcc-mcp/marketplace` | `python scripts/validate_marketplace.py all` (no justfile) | Maintainers; no version automation; Sigstore attestation after merge | Merge to `main` with a changed catalog; weekly source-refresh draft PR never auto-merges |
-| `dcc-mcp/dcc-mcp-core` | `vx just dev` → `vx just test` → `vx just preflight`; docs-only: `python scripts/docs_lint.py .` | Release Please owns versions, CHANGELOG, tags, PyPI and GitHub Release | No-input `workflow_dispatch` in a timed window (no schedule fallback) |
+Every preflight below is run through [vx](https://github.com/vx-org/vx): a
+justfile repository uses `vx just <recipe>`, and this data-only repository uses
+`vx uv run --python 3.12 --with jsonschema python ...` directly. vx is the
+common runner; the check itself still comes from each repository's own
+instructions. Confirm the exact command before a rollout batch.
+
+| Repository | Documented local preflight (via vx) | Version and release owner | Release trigger |
+|------------|------------------------------------|---------------------------|-----------------|
+| `dcc-mcp/marketplace` | `vx uv run --python 3.12 --with jsonschema python scripts/validate_marketplace.py all` (no justfile) | Maintainers; no version automation; Sigstore attestation after merge | Merge to `main` with a changed catalog; weekly source-refresh draft PR never auto-merges |
+| `dcc-mcp/dcc-mcp-core` | `vx just dev` → `vx just test` → `vx just preflight`; docs-only: `vx python scripts/docs_lint.py .` | Release Please owns versions, CHANGELOG, tags, PyPI and GitHub Release | No-input `workflow_dispatch` in a timed window (no schedule fallback) |
 | `dcc-mcp/dcc-mcp-cli` | No single preflight; `vx just test` is the full local suite | Maintainers; manual tags; WinGet and Homebrew updated after each release | `push` of a `v*` tag, or `workflow_dispatch` |
 | `dcc-mcp/dcc-mcp-desktop` | `vx just validate` (lighter: `vx just test` / `lint` / `check-versions`) | Maintainers; manual tags; Tauri-signed updater assets | `push` of a `v*` tag, or `workflow_dispatch` |
 | `dcc-mcp/dcc-mcp-3dsmax` (representative adapter) | `vx just setup` → `vx just check` → `vx just prek`; full: `vx just ci` | Release Please; rewrites version markers, `pyproject.toml`, and `__version__.py` | Daily timed window (06:19 UTC) plus dispatch |
@@ -39,7 +45,8 @@ always uses the pull request title.
 ## What each repository must keep local
 
 - **Preflight command.** The single documented check a contributor runs before
-  opening a pull request. Never copy a command from one repository into another.
+  opening a pull request, expressed with vx. Never copy a command from one
+  repository into another.
 - **Release trigger.** Who manages versions, tags, changelogs, and publishing,
   and which workflow performs it. Marketplace has no release automation, Core
   and the representative adapter use Release Please with different schedules,

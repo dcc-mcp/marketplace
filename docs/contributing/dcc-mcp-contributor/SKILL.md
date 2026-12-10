@@ -35,9 +35,12 @@ conflict in the review — do not silently rewrite the shared rules.
 3. Make one focused change. In this repository that means a catalog metadata
    change; implementations live in the source repositories named by each
    entry.
-4. Run **the repository's own** preflight. In this repository it is the
-   validator described in `AGENTS.md`. Do not import a command from another
-   repository.
+4. Run **the repository's own** preflight through
+   [vx](https://github.com/vx-org/vx). In this repository (which has no
+   justfile) that means `vx uv run --python 3.12 --with jsonschema python
+   scripts/validate_marketplace.py all`; in a repository with a justfile use
+   `vx just <recipe>`. Do not import a check from another repository. See
+   `repository-differences.md` for the exact command per repository.
 5. Write a Conventional Commit title and use the repository's configured author
    identity. Do not change a global Git identity for the task.
 6. Fill in the pull request template with what changed, why, how it was checked,

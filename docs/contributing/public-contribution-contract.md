@@ -76,6 +76,16 @@ repository-specific.
    contributor or their agent does not merge, label for release, tag, publish,
    or change repository permissions.
 
+### Local toolchain
+
+Run local checks through [vx](https://github.com/vx-org/vx) so contributor and
+agent environments use the same versions the project pins. Where a repository
+has a justfile, use `vx just <recipe>`; where it does not, use `vx uv run` or
+`vx python` directly. The command is still the repository's own preflight from
+step 4 — vx is only the runner, not a new set of checks. Concrete per-repository
+commands are listed in
+[the repository differences](repository-differences.md).
+
 ## Public text boundary
 
 Anything that reaches a public surface — commit messages, pull request titles
@@ -128,10 +138,19 @@ an entry:
 - **Test scope.** Verify only what the entry claims: schema and metadata,
   prompt fields, and where the repository supports it, that the pin resolves
   and the declared roots exist. Do not fetch or execute third-party content.
-- **Catalog version.** Follow the repository's catalog versioning rule. For the
-  official catalog, correcting metadata or a pin is a patch change, adding or
-  removing an installable entry is a minor change, and a breaking schema change
-  is major and coordinated with Core.
+- **Catalog version.** Three versions move independently: the *catalog
+  version* (the registry's own release), the *plugin/skill version* (the
+  third-party package's Semantic Version), and `minCoreVersion` (the lowest
+  Core release actually tested). Follow the repository's catalog versioning
+  rule: for the official catalog, correcting metadata or a pin is a patch
+  change, adding or removing an installable entry is a minor change, and a
+  breaking schema change is major and coordinated with Core. A **pin-only
+  refresh** illustrates the split: when the maintainer only replaces an
+  immutable `source.ref` with a newer commit and nothing else changes, bump the
+  catalog patch version, leave the plugin's Semantic Version untouched, and
+  keep `minCoreVersion` at the lowest Core release that was actually verified
+  against the new pin. Do not raise `minCoreVersion` just because the pin is
+  newer.
 - **Attestation.** Catalog attestations are produced by the repository's own
   publishing workflow. A contributor prepares metadata; they do not generate,
   edit, or sign attestations.
