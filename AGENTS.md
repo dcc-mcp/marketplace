@@ -12,24 +12,25 @@ If you were looking for source code of a skill or adapter, you are in the wrong 
 ## Build & test
 
 CI runs everything on Python 3.12. No justfile — do not invent `vx just` recipes here.
+Run local checks through [vx](https://github.com/vx-org/vx); `--python 3.12` matches
+CI and `--with jsonschema` supplies the validator's dependency without touching a
+global environment.
 
 ```bash
-pip install check-jsonschema
-check-jsonschema --schemafile schemas/marketplace-v1.schema.json marketplace.json
-for f in examples/*.json; do check-jsonschema --schemafile schemas/marketplace-v1.schema.json "$f"; done
+vx uvx:check-jsonschema --schemafile schemas/marketplace-v1.schema.json marketplace.json
+for f in examples/*.json; do vx uvx:check-jsonschema --schemafile schemas/marketplace-v1.schema.json "$f"; done
 
-pip install jsonschema
-python scripts/validate_marketplace.py uniqueness
-python scripts/validate_marketplace.py metadata
-python scripts/validate_marketplace.py prompt-contract
-python -m unittest discover -s tests -p "test_*.py"
+vx uv run --python 3.12 --with jsonschema python scripts/validate_marketplace.py uniqueness
+vx uv run --python 3.12 --with jsonschema python scripts/validate_marketplace.py metadata
+vx uv run --python 3.12 --with jsonschema python scripts/validate_marketplace.py prompt-contract
+vx uv run --python 3.12 --with jsonschema python -m unittest discover -s tests -p "test_*.py"
 
 # Network-backed smoke checks (skill-layout and asset-contract need GITHUB_TOKEN)
-python scripts/validate_marketplace.py reachability
-python scripts/validate_marketplace.py source-revisions
-python scripts/validate_marketplace.py skill-layout
-python scripts/validate_marketplace.py asset-contract
-python scripts/validate_marketplace.py catalog-parse
+vx uv run --python 3.12 --with jsonschema python scripts/validate_marketplace.py reachability
+vx uv run --python 3.12 --with jsonschema python scripts/validate_marketplace.py source-revisions
+vx uv run --python 3.12 --with jsonschema python scripts/validate_marketplace.py skill-layout
+vx uv run --python 3.12 --with jsonschema python scripts/validate_marketplace.py asset-contract
+vx uv run --python 3.12 --with jsonschema python scripts/validate_marketplace.py catalog-parse
 ```
 
 `scripts/validate_marketplace.py` takes a mode and defaults to **all** modes. Available modes: `schema`, `uniqueness`, `metadata`, `reachability`, `source-revisions`, `skill-layout`, `asset-contract`, `prompt-contract`, `source-freshness`, `catalog-parse`. Pass `--catalog PATH` to validate a catalog other than the default `marketplace.json`.
@@ -46,6 +47,7 @@ python scripts/validate_marketplace.py catalog-parse
 | `tests/` | unittest suite for the validator scripts |
 | `docs/` | `prompt-contract.md`, `publishing-policy.md`, `asset-descriptor-contract.md`, `bundled-skill-migration.md`, `readme-showcase-guide.md`, `game-demo-asset-coverage.md` |
 | `examples/custom-studio-marketplace.json` | Template for a private/studio marketplace |
+| `docs/contributing/` | Single copy of public contribution rules, the `dcc-mcp-contributor` Skill, worked samples, and the rollout index |
 
 ## Catalog rules that CI enforces
 
