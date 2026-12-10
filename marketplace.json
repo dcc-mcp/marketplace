@@ -1,7 +1,7 @@
 {
   "name": "dcc-mcp-official",
   "schemaVersion": "1",
-  "version": "1.19.0",
+  "version": "1.19.1",
   "interface": {
     "displayName": "DCC-MCP Official Marketplace",
     "description": "Curated DCC-MCP plugins, multi-skill bundles, asset providers, and Skills."
@@ -27,7 +27,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-mcp-maya-mgear",
-        "ref": "9c45b87b0dda501f5d53f71ad7b39f5905a81b4c",
+        "ref": "604a42d17d78881ff03a45d0bd83cb1b61abd349",
         "skillRoots": [
           "skill/maya-mgear",
           "skill/mgear-import-to-scene"
@@ -87,7 +87,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-mcp-maya-advancedskeleton",
-        "ref": "2e6a6dcd350a3e35d89b1a4c7870d2908103ea15",
+        "ref": "e034323fdcdb3e4d9c1f97002d68e2b5f2a5ee1d",
         "skillRoots": [
           "skill/maya-advancedskeleton"
         ]
@@ -143,7 +143,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-mcp-maya-procedural-architecture",
-        "ref": "73938bbc7b21b2e6b7e5e5d79a5d44d75a106cf7",
+        "ref": "a84048a99e61151103a9e29fd8ced41e34f568d3",
         "skillRoots": [
           "skill/maya-procedural-architecture"
         ]
@@ -205,7 +205,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-mcp-unity",
-        "ref": "d047665b830f9c71debf3c8461a9050c5ebbeda6",
+        "ref": "842b4e6609886dacf049cbb9904445440178f958",
         "skillRoots": [
           "skills/unity-asset-store"
         ]
@@ -269,7 +269,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-ui-qt-inspector",
-        "ref": "bca538cb6ffb372025bbe400bed7ee61e60617b9",
+        "ref": "37a13bb01210d2db33c2458f1a0b18f606b2763a",
         "skillRoots": [
           "skill/qt-ui-inspector"
         ]
@@ -328,7 +328,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-ui-qt-actions",
-        "ref": "9c16447100d2c5883883ec175a61e4bcd8839f0d",
+        "ref": "027b16393e48ed5c69af620f42f80bf11a15ada2",
         "skillRoots": [
           "skill/qt-ui-actions"
         ]
@@ -391,7 +391,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-ui-workflow-memory",
-        "ref": "7b36e670eab1a0ee44b0996996f3fa72747acdfe",
+        "ref": "bc9e4885257a7247a519a4795563b96c8b411512",
         "skillRoots": [
           "skill/ui-workflow-memory"
         ]
@@ -444,7 +444,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-ai-hunyuan3d",
-        "ref": "67154e0e372867c68bc4214db580c146f6bc8ffd",
+        "ref": "a64c65816278e951ffe70694ef3d6a90b51180b8",
         "skillRoots": [
           "skill/hunyuan3d"
         ]
@@ -502,7 +502,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-ai-tripo3d",
-        "ref": "cf7511dffd761786b4a77d04a2bc4f14c7b3f259",
+        "ref": "d9da9ae88450f85222fed5cf900c8b721f47d297",
         "skillRoots": [
           "skill/tripo3d"
         ]
@@ -560,7 +560,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-ai-hyper3d",
-        "ref": "b8de82dd1ba4807d29ecf5933968a4d9b6039555",
+        "ref": "a2a69d380784de8ca20160482611b94fc892ffba",
         "skillRoots": [
           "skill/hyper3d"
         ]
@@ -630,7 +630,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-polyhaven",
-        "ref": "916897d50455087a588c41cc91930c4fd625f32e",
+        "ref": "33e0f471041c370a5659a9091904dbc12d100914",
         "skillRoots": [
           "skill/polyhaven-assets"
         ]
@@ -683,7 +683,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-godot-store",
-        "ref": "3cbacf1c4641e02d1bd8898017a11db771f450c3",
+        "ref": "2ecde453f731bb488226295c1c7120803c29d6d8",
         "skillRoots": [
           "skill/godot-asset-store"
         ]
@@ -744,7 +744,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-itchio",
-        "ref": "8560614de5ffafe84d862b6b1d012654bb94a692",
+        "ref": "5563cf478d254ce2bafa0305f929c7e96b3e2678",
         "skillRoots": [
           "skill/itchio-assets"
         ]
@@ -809,7 +809,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-poly-pizza",
-        "ref": "898cbbdc7d11428b9eb846bea756795cc11119c5",
+        "ref": "32690a01821278ffd1209b717e053b03c750579f",
         "skillRoots": [
           "skill/poly-pizza-assets"
         ]
@@ -867,7 +867,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-blender-extensions",
-        "ref": "503cdadef0238e827da01ede65618ee2c26601f5",
+        "ref": "eb5e77813a65363d3bd2a0f7ba0f22e71c01b02f",
         "skillRoots": [
           "skill/blender-extension-store"
         ]
@@ -929,7 +929,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-ambientcg",
-        "ref": "207d608b5076a487572ac9c647a2f4f75a6ac64d",
+        "ref": "f31a68af20b097ef0d10059019102014cf0ef2c2",
         "skillRoots": [
           "skill/ambientcg-assets"
         ]
@@ -985,7 +985,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-nasa3d",
-        "ref": "9724a757a5ae85313414b712e9c8f5ae1fc4ae91",
+        "ref": "64273671d5002d4a31126ca6d56d277da76dc509",
         "skillRoots": [
           "skill/nasa3d-assets"
         ]
@@ -1040,7 +1040,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-smithsonian3d",
-        "ref": "7bf1804a0246f980605ff1c0194d623c3cd06df4",
+        "ref": "bccc08a373103c766697c3e827ee36812e0bcd34",
         "skillRoots": [
           "skill/smithsonian3d-assets"
         ]
@@ -1099,7 +1099,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-kenney",
-        "ref": "8a4af6e2742c876763fac03bfa87562649c55dc0",
+        "ref": "45f84a1a7b039bfdfff77c9be7a0da31276d8c47",
         "skillRoots": [
           "skill/kenney-assets"
         ]
@@ -1153,7 +1153,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-quaternius",
-        "ref": "3b28750af6f07b48e6532656ad62c3296064f6a6",
+        "ref": "963c7dbdff18a654aebde174855686a887b5721e",
         "skillRoots": [
           "skill/quaternius-assets"
         ]
@@ -1213,7 +1213,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-pirate-nation",
-        "ref": "d6b0610f8715df9cf9d8e690063c3abfa2295d3c",
+        "ref": "78b6e4b5c899a2e60f49febbddf097f5e76c9af8",
         "skillRoots": [
           "skill/pirate-nation-assets"
         ]
@@ -1267,7 +1267,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-objaverse",
-        "ref": "a621503818afc98a4c058992742689fa32c08d0f",
+        "ref": "ce00e08b3ec4ce174f5b6e944e521a32c3365303",
         "skillRoots": [
           "skill/objaverse-assets"
         ]
@@ -1326,7 +1326,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-gltf-sample-assets",
-        "ref": "c8e9dfe405ca284fc1979c4da87d8ff61477bbba",
+        "ref": "5d4b6d8f0aec8b2bf030adc16ce5017c8081b972",
         "skillRoots": [
           "skill/gltf-sample-assets"
         ]
@@ -1381,7 +1381,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-sketchfab",
-        "ref": "b0e2c8ff19e7a234ce4076458a29574587ab0152",
+        "ref": "93bc3f16e2b7c6746b8573d362dffc82ec42816e",
         "skillRoots": [
           "skill/sketchfab-assets"
         ]
@@ -1441,7 +1441,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-google-scanned-objects",
-        "ref": "cfd44396b138722b7858d451acbadb1402982524",
+        "ref": "5a7feb43b721dcdc0913992160415cca74cd7a2b",
         "skillRoots": [
           "skill/google-scanned-objects"
         ]
@@ -1499,7 +1499,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-ai-openai-image",
-        "ref": "0c2c2d47ebd20dd01ef61dc5d3280f339547d5e9",
+        "ref": "ee8d9f823d67b4ba0eeba4af86ceb411c9440b92",
         "skillRoots": [
           "skill/openai-image-textures"
         ]
@@ -1569,7 +1569,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-texture-pipeline",
-        "ref": "7d8616b161e9a8197476364b1d86e7c5725c079b",
+        "ref": "ab6147f750d1cf96ff6a31a80e2b3b3d9394d0d8",
         "skillRoots": [
           "skill/oiio-textures",
           "skill/ocio-color"
@@ -1644,7 +1644,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-materialx",
-        "ref": "f6c57565555c22520cb60552b82cee7cd021d115",
+        "ref": "a2c458f40a293d15986b145b931df39dd65d907d",
         "skillRoots": [
           "skill/materialx-lookdev"
         ]
@@ -1712,7 +1712,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-lookdev",
-        "ref": "c0c3f8e8d84c070168c55c702628e1673003c0c7",
+        "ref": "220b03bae25f5238070d562615fba7c21dfd069f",
         "skillRoots": [
           "skill/lookdev-turntable"
         ]
@@ -1771,7 +1771,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-modeling-spec",
-        "ref": "6f57f214f60139ae3802fb737f15b7713d5751c6",
+        "ref": "609ceb7a328edd16596e9cc2f8c7aa34adc27368",
         "skillRoots": [
           "skill/modeling-spec"
         ]
@@ -1831,7 +1831,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-pipeline-publish",
-        "ref": "02e22c9d22345f694320d3488c47b876df08d497",
+        "ref": "d8ca9cc87f7025d184780b3e41aa7d50dca168bb",
         "skillRoots": [
           "skill/pipeline-publish"
         ]
@@ -1897,7 +1897,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-pipeline-publish",
-        "ref": "02e22c9d22345f694320d3488c47b876df08d497",
+        "ref": "d8ca9cc87f7025d184780b3e41aa7d50dca168bb",
         "skillRoots": [
           "skill/game-release-package"
         ]
@@ -1958,7 +1958,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-itchio",
-        "ref": "8560614de5ffafe84d862b6b1d012654bb94a692",
+        "ref": "5563cf478d254ce2bafa0305f929c7e96b3e2678",
         "skillRoots": [
           "skill/itchio-publish"
         ]
@@ -2025,7 +2025,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-pipeline-publish",
-        "ref": "02e22c9d22345f694320d3488c47b876df08d497",
+        "ref": "d8ca9cc87f7025d184780b3e41aa7d50dca168bb",
         "skillRoots": [
           "skill/game-runtime-acceptance"
         ]
@@ -2081,7 +2081,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-pipeline-publish",
-        "ref": "02e22c9d22345f694320d3488c47b876df08d497",
+        "ref": "d8ca9cc87f7025d184780b3e41aa7d50dca168bb",
         "skillRoots": [
           "skill/game-pv-capture"
         ]
@@ -2132,7 +2132,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-free-media",
-        "ref": "792a8e2d42f31bb1259ffb9d7cedac6f824fa4a8",
+        "ref": "87490dff0fe839abdf5ab45a5313367ac65dda53",
         "skillRoots": [
           "skill/pexels-video-assets"
         ]
@@ -2196,7 +2196,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-free-media",
-        "ref": "792a8e2d42f31bb1259ffb9d7cedac6f824fa4a8",
+        "ref": "87490dff0fe839abdf5ab45a5313367ac65dda53",
         "skillRoots": [
           "skill/mixkit-free-assets"
         ]
@@ -2258,7 +2258,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-free-media",
-        "ref": "792a8e2d42f31bb1259ffb9d7cedac6f824fa4a8",
+        "ref": "87490dff0fe839abdf5ab45a5313367ac65dda53",
         "skillRoots": [
           "skill/game-icons-assets"
         ]
@@ -2320,7 +2320,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-free-media",
-        "ref": "792a8e2d42f31bb1259ffb9d7cedac6f824fa4a8",
+        "ref": "87490dff0fe839abdf5ab45a5313367ac65dda53",
         "skillRoots": [
           "skill/google-font-assets"
         ]
@@ -2379,7 +2379,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-geospatial",
-        "ref": "b92ed445cd517b9255547b0e0c841666107e63ae",
+        "ref": "5d03697efd5cb19f65b99c1b7f1c080c67de5765",
         "skillRoots": [
           "skill/openstreetmap-city-data"
         ]
@@ -2438,7 +2438,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-geospatial",
-        "ref": "b92ed445cd517b9255547b0e0c841666107e63ae",
+        "ref": "5d03697efd5cb19f65b99c1b7f1c080c67de5765",
         "skillRoots": [
           "skill/overture-city-data"
         ]
@@ -2499,7 +2499,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-asset-free-media",
-        "ref": "792a8e2d42f31bb1259ffb9d7cedac6f824fa4a8",
+        "ref": "87490dff0fe839abdf5ab45a5313367ac65dda53",
         "skillRoots": [
           "skill/github-release-plugins"
         ]
@@ -2553,7 +2553,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-mcp-cache-inspector",
-        "ref": "a5af985fdd5c2079a974a278514fcc6831ba91ba",
+        "ref": "d21d0e6f977b9f1f53add90e61430bd4407e49fa",
         "skillRoots": [
           "skill/cache-inspection"
         ]
@@ -2846,7 +2846,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/the-media-vampire/veyrul-integrations",
-        "ref": "6db4564cdaf31690fe94656c4b5eecabb2caff0e",
+        "ref": "9fb947ede10dc926577ce7e9ded3501227dd3beb",
         "skillRoots": [
           "integrations/dcc-mcp/skills/veyrul-media-knowledge"
         ]
@@ -2906,7 +2906,7 @@
       "source": {
         "type": "git",
         "url": "https://github.com/dcc-mcp/dcc-mcp-unreal",
-        "ref": "241b00a1f310a33f5de7227972a52ee3d77605e3",
+        "ref": "699c7d84641528539065f6de14a592bb463e6727",
         "skillRoots": [
           "skills/reference-to-dcc"
         ]
