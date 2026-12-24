@@ -1418,6 +1418,58 @@
       "undo": "manual"
     },
     {
+      "name": "dcc-asset-horrd",
+      "description": "Find CC0 models on Horrd and download verified GLBs with source and license metadata for scene import.",
+      "version": "0.1.1",
+      "dcc": [
+        "maya",
+        "blender",
+        "houdini",
+        "3dsmax"
+      ],
+      "tags": [
+        "domain",
+        "asset",
+        "horrd",
+        "cc0",
+        "glb",
+        "download"
+      ],
+      "category": "Asset Providers",
+      "maintainer": "naurunnahansa",
+      "minCoreVersion": "0.22.5",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/naurunnahansa/dcc-asset-horrd",
+        "ref": "4bffb6382ac4790ea459f56fe7786724d01c2ede",
+        "skillRoots": [
+          "skill/horrd-assets"
+        ]
+      },
+      "docs": "https://github.com/naurunnahansa/dcc-asset-horrd#readme",
+      "policy": {
+        "installation": "available"
+      },
+      "assetContract": "descriptor-v1",
+      "lifecycle": "experimental",
+      "examplePrompts": [
+        "Find a hanging pothos on Horrd and show me the preview and license.",
+        "Check the file size of this Horrd induction hob before downloading it.",
+        "Save a CC0 office chair from Horrd in my downloads folder and return its GLB descriptor."
+      ],
+      "recovery": [
+        {
+          "on": "Horrd returns HTTP 429",
+          "next": "Check https://horrd.com/v1/quota for the reset time and reuse a previously downloaded GLB if available."
+        },
+        {
+          "on": "A downloaded model is no longer needed",
+          "next": "Ask the user before removing the file returned by the download tool. No scene changes need undo."
+        }
+      ],
+      "undo": "manual"
+    },
+    {
       "name": "dcc-asset-google-scanned-objects",
       "description": "Search and download Google Scanned Objects from Gazebo Fuel",
       "version": "0.1.0",
