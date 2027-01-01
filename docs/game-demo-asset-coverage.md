@@ -8,7 +8,7 @@ third-party content. Provider skills download files and return attribution-aware
 | --- | --- | --- |
 | Props, environments, characters | Kenney, Quaternius, Poly Haven, Objaverse, Sketchfab, Poly Pizza | Prefer CC0 providers for the fastest demo path. Poly Pizza is experimental and requires an API key. |
 | PBR materials and HDRIs | Poly Haven, ambientCG | Both offer CC0 content. |
-| Animated character packs | Quaternius, Kenney | Pack contents vary; inspect before download. |
+| Animated character packs | Quaternius, Kenney, OpenGame Game Character Database | Pack contents vary; inspect before download. OpenGame is own-game-use only and prohibits redistribution; keep acquisition project-local and private. |
 | HUD and inventory icons | Game Icons | CC BY 3.0; retain the returned author credit. |
 | UI fonts | Google Fonts | The downloaded family license is saved beside the font. |
 | Music and sound effects | Mixkit | Accept only items explicitly marked with the Free License. |
@@ -46,6 +46,11 @@ license version. Check the catalog's source pin when evaluating an update.
   per-item filtering and cannot label the whole catalog simply as free.
 - Mixamo: no supported public download API was found. Keep it as a user-driven workflow unless an
   official automation contract becomes available.
+- OpenGame Game Character Database: public read-only metadata discovery is supported by
+  `dcc-asset-opengame-characters`, but its [license](https://github.com/opengamehq/game-character-database/blob/main/LICENSE.md)
+  permits own-game use only and prohibits redistribution of files or catalog data. Keep acquired
+  files inside the user's non-distributed game project; use independently authored or redistributable
+  fixtures for any public demo clip or package asset.
 
 This list is deliberately policy-based: a resource being free to download is not enough. A new
 provider must expose a stable machine interface and enough license data to build a valid descriptor.
