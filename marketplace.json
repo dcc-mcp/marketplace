@@ -2933,59 +2933,63 @@
       "undo": "manual"
     },
     {
-        "name": "dcc-asset-opengame-characters",
-        "description": "Discover licensed rigged game characters and animation clips and acquire user-selected files into a local game project",
-        "version": "0.1.0",
-        "dcc": [
-          "any"
-        ],
-        "tags": [
-          "asset",
-          "opengame",
-          "game-characters",
-          "rigged",
-          "animation",
-          "license",
-          "domain"
-        ],
-        "category": "Asset Providers",
-        "maintainer": "dcc-mcp",
-        "minCoreVersion": "0.19.91",
-        "assetContract": "descriptor-v1",
-        "source": {
-          "type": "git",
-          "url": "https://github.com/dcc-mcp/dcc-asset-opengame-characters",
-          "ref": "0ae8b5fcdcf82b2ec9595946743ec7a784709205",
-          "skillRoots": [
-            "skill/opengame-game-characters"
-          ]
+      "name": "dcc-asset-opengame-characters",
+      "description": "Discover licensed rigged game characters and animation clips and acquire user-selected files into a local game project",
+      "version": "0.1.0",
+      "dcc": [
+        "any"
+      ],
+      "tags": [
+        "asset",
+        "opengame",
+        "game-characters",
+        "rigged",
+        "animation",
+        "license",
+        "domain"
+      ],
+      "category": "Asset Providers",
+      "maintainer": "dcc-mcp",
+      "minCoreVersion": "0.19.91",
+      "assetContract": "descriptor-v1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/dcc-mcp/dcc-asset-opengame-characters",
+        "ref": "0ae8b5fcdcf82b2ec9595946743ec7a784709205",
+        "skillRoots": [
+          "skill/opengame-game-characters"
+        ]
+      },
+      "policy": {
+        "installation": "available"
+      },
+      "license": "MIT",
+      "docs": "https://github.com/dcc-mcp/dcc-asset-opengame-characters#readme",
+      "lifecycle": "experimental",
+      "examplePrompts": [
+        "Search OpenGame for a licensed rigged knight character and report its source and usage rights",
+        "List OpenGame locomotion animations with pagination and verify the declared license",
+        "Acquire my selected OpenGame character GLB directly into this local Godot project and return its asset descriptor"
+      ],
+      "recovery": [
+        {
+          "on": "characters.opengame.io is unreachable or returns a license that is not declared",
+          "next": "dcc-mcp-cli marketplace inspect dcc-asset-opengame-characters"
         },
-        "policy": {
-          "installation": "available"
+        {
+          "on": "a requested character or animation returns no results",
+          "next": "search with broader filters and inspect the returned pagination total"
         },
-        "license": "MIT",
-        "docs": "https://github.com/dcc-mcp/dcc-asset-opengame-characters#readme",
-        "lifecycle": "experimental",
-        "examplePrompts": [
-          "Search OpenGame for a licensed rigged knight character and report its source and usage rights",
-          "List OpenGame locomotion animations with pagination and verify the declared license",
-          "Acquire my selected OpenGame character GLB directly into this local Godot project and return its asset descriptor"
-        ],
-        "recovery": [
-          {
-            "on": "characters.opengame.io is unreachable or returns a license that is not declared",
-            "next": "dcc-mcp-cli marketplace inspect dcc-asset-opengame-characters"
-          },
-          {
-            "on": "a requested character or animation returns no results",
-            "next": "search with broader filters and inspect the returned pagination total"
-          },
-          {
-            "on": "an explicit acquisition is interrupted or the target file already exists",
-            "next": "remove the incomplete file in the selected project directory and re-run with the same explicit selection; never overwrite existing files"
-          }
-        ],
-        "undo": "manual"
-      }
+        {
+          "on": "an explicit acquisition is interrupted before the download completes",
+          "next": "remove the incomplete file in the selected project directory and re-run the same explicit selection"
+        },
+        {
+          "on": "the target path already contains an existing file",
+          "next": "keep the existing file untouched and choose a different output path in the selected project directory"
+        }
+      ],
+      "undo": "manual"
+    }
   ]
 }
